@@ -2,6 +2,8 @@ name: APK yig'ish
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,7 +18,15 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk XotiraTozalagich.apk
       - uses: actions/upload-artifact@v4
         with:
           name: xotira-tozalagich-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: XotiraTozalagich.apk
+      - name: Yuklab olish sahifasiga qo'yish (Releases)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v0.1.${{ github.run_number }}" XotiraTozalagich.apk \
+            --title "Xotira Tozalagich 0.1.${{ github.run_number }}" \
+            --notes "Telefonga o'rnatish uchun XotiraTozalagich.apk faylini yuklab oling."

@@ -215,7 +215,7 @@ fun ScanningScreen(s: UiState.Scanning, onStop: () -> Unit, onCancel: () -> Unit
             Text("Skanerlanmoqda…", style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(8.dp))
             Text("${s.p.files} ta fayl, ${s.p.dirs} ta papka", style = MaterialTheme.typography.bodyLarge)
-            Text("${formatSize(s.p.bytes)} · ${sec / 60}:${"%02d".format(sec % 60)}", style = MaterialTheme.typography.bodyMedium)
+            Text(formatSize(s.p.bytes) + " · " + String.format(java.util.Locale.US, "%d:%02d", sec / 60, sec % 60), style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(4.dp))
             Text(
                 s.p.currentDir.substringAfter("/emulated/0"),

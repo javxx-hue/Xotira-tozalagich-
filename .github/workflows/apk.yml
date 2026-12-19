@@ -1,12 +1,19 @@
-name: APK yig'ish
+name: APK yig'ish va sinash
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Yuklab olish sahifasiga qo'yish"
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -14,19 +21,44 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
-      - name: APK yig'ish
+      - name: APK yig'ish va lint
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --stacktrace
+          ./gradlew assembleRelease lintRelease --stacktrace
           cp app/build/outputs/apk/release/app-release.apk XotiraTozalagich.apk
-      - uses: actions/upload-artifact@v4
+          mkdir -p sinov-natija
+          cp app/build/reports/lint-results-release.txt sinov-natija/lint.txt || true
+          ls -l XotiraTozalagich.apk | tee sinov-natija/apk-hajmi.txt
+      - name: KVM yoqish
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulyatorda foydalanuvchi sifatida sinash
+        uses: reactivecircus/android-emulator-runner@v2
         with:
-          name: xotira-tozalagich-apk
-          path: XotiraTozalagich.apk
-      - name: Yuklab olish sahifasiga qo'yish (Releases)
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash .github/sinov.sh
+      - name: Sinov natijasini saqlash
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v0.1.${{ github.run_number }}" XotiraTozalagich.apk \
-            --title "Xotira Tozalagich 0.1.${{ github.run_number }}" \
+          cd sinov-natija
+          git init -q && git checkout -q -b sinov-natija
+          git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Sinov natijasi ${{ github.sha }}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" sinov-natija
+      - name: Yuklab olish sahifasiga qo'yish
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v0.2.${{ github.run_number }}" XotiraTozalagich.apk \
+            --title "Xotira Tozalagich 0.2.${{ github.run_number }}" \
             --notes "Telefonga o'rnatish uchun XotiraTozalagich.apk faylini yuklab oling."

@@ -63,6 +63,11 @@ object Scanner {
         "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "rtf", "odt", "csv",
         "zip", "rar", "7z", "tar", "gz", "djvu", "epub",
     )
+    /** Telegram, uning nusxalari (Nagram, Plus, Telegram X) va WhatsApp papkalari. */
+    private val MESSENGER_MARKERS = listOf(
+        "/telegram/", "/telegram x/", "/nagram/", "/plus messenger/", "/whatsapp/",
+        "/org.telegram", "/com.whatsapp", "/nekox", "/xyz.nextalone.nagram",
+    )
     private val APK = setOf("apk", "xapk", "apks", "apkm")
 
     /** Telefondagi barcha ulangan xotiralar: ichki xotira, SD karta, USB. */
@@ -220,9 +225,7 @@ object Scanner {
             else -> kinds.add(Kind.OTHER)
         }
         if ("/download/" in lowerPath || "/downloads/" in lowerPath) kinds.add(Kind.DOWNLOAD)
-        if ("/telegram/" in lowerPath || "/whatsapp/" in lowerPath ||
-            "com.whatsapp" in lowerPath || "org.telegram" in lowerPath
-        ) kinds.add(Kind.MESSENGER)
+        if (MESSENGER_MARKERS.any { it in lowerPath }) kinds.add(Kind.MESSENGER)
         if ("/.thumbnails/" in lowerPath || "/cache/" in lowerPath || "/.cache/" in lowerPath) {
             kinds.add(Kind.THUMBS_CACHE)
         }

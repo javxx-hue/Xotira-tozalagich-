@@ -18,7 +18,9 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             // Shaxsiy foydalanish uchun: debug kalit bilan imzolanadi
             signingConfig = signingConfigs.getByName("debug")
         }
@@ -29,6 +31,10 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
+    lint {
+        abortOnError = false
+        textReport = true
+    }
 }
 
 dependencies {

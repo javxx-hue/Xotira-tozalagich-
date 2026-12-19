@@ -14,8 +14,15 @@ x = open(sys.argv[1], encoding="utf-8").read()
 for t in re.findall(r'text="([^"]+)"', x): print(t)
 PY
 }
-shot() { adb exec-out screencap -p > $OUT/$1.png; ui > $OUT/$1.txt; log "ekran: $1"; }
-tap() { # matni bo'yicha bosish
+dismiss_anr() { # emulyatorning o'z "isn't responding" oynasini yopish (bizning dasturga aloqasi yo'q)
+  if ui | grep -q "isn't responding"; then
+    if ui | grep -q "uz.javoxx\|Xotira Tozalagich isn't"; then log "BIZNING DASTUR JAVOB BERMAYAPTI (ANR)"; fi
+    tap_raw "Wait" || tap_raw "Close app"; log "tizim ANR oynasi yopildi"; sleep 1
+  fi
+}
+shot() { dismiss_anr; adb exec-out screencap -p > $OUT/$1.png; ui > $OUT/$1.txt; log "ekran: $1"; }
+tap() { dismiss_anr; tap_raw "$1"; }
+tap_raw() { # matni bo'yicha bosish
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
   xy=$(python3 - /tmp/ui.xml "$1" <<'PY'
@@ -33,11 +40,13 @@ PY
   adb shell input tap $xy; log "bosildi: $1 ($xy)"; sleep 2
 }
 wait_text() { # matn chiqishini kutadi
-  for i in $(seq 1 $2); do ui | grep -q "$1" && { log "chiqdi: $1 (${i}x3s)"; return 0; }; sleep 3; done
+  for i in $(seq 1 $2); do dismiss_anr; ui | grep -q "$1" && { log "chiqdi: $1 (${i}x3s)"; return 0; }; sleep 3; done
   log "CHIQMADI: $1"; return 1
 }
 
 adb wait-for-device
+adb shell settings put global hide_error_dialogs 1 || true
+sleep 40  # emulyator to'liq tinchlansin
 log "Sinov fayllarini yaratish"
 adb shell 'mkdir -p "/sdcard/Download/Nagram/Saved Attachments" /sdcard/Movies "/sdcard/Telegram/Telegram Video" /sdcard/BoshPapka/Ichki /sdcard/DCIM/Camera /sdcard/Pictures/Screenshots'
 adb shell 'dd if=/dev/zero of=/sdcard/Movies/katta_video.mp4 bs=1048576 count=150 2>/dev/null'

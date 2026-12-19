@@ -1,0 +1,200 @@
+12-19 17:07:53.619   521   544 W WindowManager: Failed to deliver inset control state change to w=Window{ad4e6dc u0 uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity EXITING}
+12-19 17:07:53.624  1052  1052 D CarrierSvcBindHelper: onHandleForceStop: [uz.javoxx.tozalagich]
+12-19 17:07:53.698   521   597 V SplashScreenExceptionList: SplashScreen checking exception for package uz.javoxx.tozalagich (target sdk:35) -> false
+12-19 17:07:53.699   521   597 I ActivityTaskManager: Add Task{e9a03f1 #8 type=standard A=10192:uz.javoxx.tozalagich} to hidden list because adding Task{21d25d2 #9 type=standard A=10192:uz.javoxx.tozalagich}
+12-19 17:07:53.700   521   597 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=uz.javoxx.tozalagich/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-19 17:07:53.717   521   551 I ActivityManager: Start proc 6371:uz.javoxx.tozalagich/u0a192 for next-top-activity {uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity}
+12-19 17:07:53.769   521  2108 D CoreBackPreview: Window{f03cd1e u0 Splash Screen uz.javoxx.tozalagich}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6771e91, mPriority=0, mIsAnimationCallback=false}
+12-19 17:07:53.779   521   544 W WindowManager: Failed to deliver inset control state change to w=Window{ad4e6dc u0 uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity EXITING}
+12-19 17:07:53.993   521   540 V WindowManager: Sent Transition #11 createdAt=12-19 17:07:53.579 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=uz.javoxx.tozalagich/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity} numActivities=0 lastActiveTime=174291 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{55ea008 Task{e9a03f1 #8 type=standard A=10192:uz.javoxx.tozalagich}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 17:07:53.993   521   540 V WindowManager:     info={id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b8d37fc Task{21d25d2 #9 type=standard A=10192:uz.javoxx.tozalagich}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=9)/@0x6cbb9ce sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{55ea008 Task{e9a03f1 #8 type=standard A=10192:uz.javoxx.tozalagich}}} m=CLOSE f=NONE leash=Surface(name=Task=8)/@0xb807069 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{e9125c8 token=android.os.Binder@6f2266b})/@0x8460ec9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 17:07:54.061  6371  6371 D nativeloader: Configuring clns-6 for other apk /data/app/~~r88CbFZJyI_S1bKvwPpKjg==/uz.javoxx.tozalagich-84IlwjOY2kPW5Vgtr7EPeA==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~r88CbFZJyI_S1bKvwPpKjg==/uz.javoxx.tozalagich-84IlwjOY2kPW5Vgtr7EPeA==/lib/x86_64:/data/app/~~r88CbFZJyI_S1bKvwPpKjg==/uz.javoxx.tozalagich-84IlwjOY2kPW5Vgtr7EPeA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/uz.javoxx.tozalagich
+12-19 17:07:54.086  6371  6371 V GraphicsEnvironment: ANGLE GameManagerService for uz.javoxx.tozalagich: false
+12-19 17:07:54.086  6371  6371 V GraphicsEnvironment: uz.javoxx.tozalagich is not listed in per-application setting
+12-19 17:07:54.094   521  2063 W WindowManager: Exception thrown during dispatchAppVisibility Window{ad4e6dc u0 uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity EXITING}
+12-19 17:07:54.155   521  2063 W WindowManager: Failed to deliver inset control state change to w=Window{ad4e6dc u0 uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity EXITING}
+12-19 17:07:54.431   521   903 D CoreBackPreview: Window{916aceb u0 uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@17ee2f4, mPriority=0, mIsAnimationCallback=false}
+12-19 17:07:55.048   521   540 I ActivityTaskManager: Displayed uz.javoxx.tozalagich/.MainActivity for user 0: +1s349ms
+12-19 17:07:55.059   521   754 W InputManager-JNI: Input channel object 'f03cd1e Splash Screen uz.javoxx.tozalagich (client)' was disposed without first being removed with the input manager!
+12-19 17:07:55.067   521  2108 I ImeTracker: uz.javoxx.tozalagich:2ec28f3a: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-19 17:07:55.068   521  2108 I ImeTracker: uz.javoxx.tozalagich:2ec28f3a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 17:07:55.109  1546  1546 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=uz.javoxx.tozalagich fieldId=0 fieldName=null extras=null}, false)
+12-19 17:07:59.142  6430  6430 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:07:59.146  6430  6430 I AndroidRuntime: Using default boot image
+12-19 17:07:59.146  6430  6430 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:07:59.234  6430  6430 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:07:59.643  6371  6445 D ProfileInstaller: Skipping profile installation for uz.javoxx.tozalagich
+12-19 17:08:00.255  6430  6430 D AndroidRuntime: Shutting down VM
+12-19 17:08:01.465  6451  6451 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:01.469  6451  6451 I AndroidRuntime: Using default boot image
+12-19 17:08:01.469  6451  6451 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:01.560  6451  6451 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:02.574  6451  6451 D AndroidRuntime: Shutting down VM
+12-19 17:08:03.510  6467  6467 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:03.514  6467  6467 I AndroidRuntime: Using default boot image
+12-19 17:08:03.514  6467  6467 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:03.588  6467  6467 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:04.624  6467  6467 D AndroidRuntime: Shutting down VM
+12-19 17:08:05.779  6505  6505 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:05.785  6505  6505 I AndroidRuntime: Using default boot image
+12-19 17:08:05.785  6505  6505 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:05.919  6505  6505 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:07.010  6505  6505 D AndroidRuntime: Shutting down VM
+12-19 17:08:11.983  6592  6592 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:11.987  6592  6592 I AndroidRuntime: Using default boot image
+12-19 17:08:11.987  6592  6592 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:12.060  6592  6592 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:13.099  6592  6592 D AndroidRuntime: Shutting down VM
+12-19 17:08:14.292  6614  6614 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:14.296  6614  6614 I AndroidRuntime: Using default boot image
+12-19 17:08:14.296  6614  6614 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:14.373  6614  6614 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:15.427  6614  6614 D AndroidRuntime: Shutting down VM
+12-19 17:08:16.366  6631  6631 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:16.370  6631  6631 I AndroidRuntime: Using default boot image
+12-19 17:08:16.370  6631  6631 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:16.443  6631  6631 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:17.472  6631  6631 D AndroidRuntime: Shutting down VM
+12-19 17:08:18.385  6648  6648 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:18.388  6648  6648 I AndroidRuntime: Using default boot image
+12-19 17:08:18.388  6648  6648 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:18.474  6648  6648 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:19.504  6648  6648 D AndroidRuntime: Shutting down VM
+12-19 17:08:20.427  6666  6666 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:20.430  6666  6666 I AndroidRuntime: Using default boot image
+12-19 17:08:20.430  6666  6666 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:20.510  6666  6666 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:21.535  6666  6666 D AndroidRuntime: Shutting down VM
+12-19 17:08:22.821  6704  6704 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:22.825  6704  6704 I AndroidRuntime: Using default boot image
+12-19 17:08:22.825  6704  6704 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:22.918  6704  6704 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:23.967  6704  6704 D AndroidRuntime: Shutting down VM
+12-19 17:08:26.307  6727  6727 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:26.311  6727  6727 I AndroidRuntime: Using default boot image
+12-19 17:08:26.311  6727  6727 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:26.386  6727  6727 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:27.430  6727  6727 D AndroidRuntime: Shutting down VM
+12-19 17:08:28.615  6748  6748 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:28.619  6748  6748 I AndroidRuntime: Using default boot image
+12-19 17:08:28.619  6748  6748 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:28.700  6748  6748 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:29.757  6748  6748 D AndroidRuntime: Shutting down VM
+12-19 17:08:30.684  6765  6765 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:30.688  6765  6765 I AndroidRuntime: Using default boot image
+12-19 17:08:30.688  6765  6765 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:30.772  6765  6765 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:31.798  6765  6765 D AndroidRuntime: Shutting down VM
+12-19 17:08:32.723  6781  6781 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:32.727  6781  6781 I AndroidRuntime: Using default boot image
+12-19 17:08:32.727  6781  6781 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:32.806  6781  6781 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:33.829  6781  6781 D AndroidRuntime: Shutting down VM
+12-19 17:08:34.752  6797  6797 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:34.756  6797  6797 I AndroidRuntime: Using default boot image
+12-19 17:08:34.756  6797  6797 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:34.834  6797  6797 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:35.862  6797  6797 D AndroidRuntime: Shutting down VM
+12-19 17:08:36.781  6814  6814 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:36.784  6814  6814 I AndroidRuntime: Using default boot image
+12-19 17:08:36.784  6814  6814 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:36.861  6814  6814 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:37.879  6814  6814 D AndroidRuntime: Shutting down VM
+12-19 17:08:38.807  6831  6831 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:38.811  6831  6831 I AndroidRuntime: Using default boot image
+12-19 17:08:38.811  6831  6831 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:38.886  6831  6831 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:39.910  6831  6831 D AndroidRuntime: Shutting down VM
+12-19 17:08:40.831  6851  6851 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:40.834  6851  6851 I AndroidRuntime: Using default boot image
+12-19 17:08:40.834  6851  6851 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:40.908  6851  6851 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:41.934  6851  6851 D AndroidRuntime: Shutting down VM
+12-19 17:08:42.857  6868  6868 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:42.860  6868  6868 I AndroidRuntime: Using default boot image
+12-19 17:08:42.860  6868  6868 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:42.939  6868  6868 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:43.975  6868  6868 D AndroidRuntime: Shutting down VM
+12-19 17:08:45.209  6888  6888 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:45.213  6888  6888 I AndroidRuntime: Using default boot image
+12-19 17:08:45.213  6888  6888 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:45.297  6888  6888 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:46.323  6888  6888 D AndroidRuntime: Shutting down VM
+12-19 17:08:48.709  6911  6911 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:48.712  6911  6911 I AndroidRuntime: Using default boot image
+12-19 17:08:48.712  6911  6911 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:48.786  6911  6911 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:49.833  6911  6911 D AndroidRuntime: Shutting down VM
+12-19 17:08:50.785  6929  6929 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:50.788  6929  6929 I AndroidRuntime: Using default boot image
+12-19 17:08:50.789  6929  6929 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:50.863  6929  6929 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:51.892  6929  6929 D AndroidRuntime: Shutting down VM
+12-19 17:08:54.887  6952  6952 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:54.890  6952  6952 I AndroidRuntime: Using default boot image
+12-19 17:08:54.890  6952  6952 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:54.965  6952  6952 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:55.992  6952  6952 D AndroidRuntime: Shutting down VM
+12-19 17:08:57.212  6974  6974 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:08:57.216  6974  6974 I AndroidRuntime: Using default boot image
+12-19 17:08:57.216  6974  6974 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:08:57.304  6974  6974 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:08:58.364  6974  6974 D AndroidRuntime: Shutting down VM
+12-19 17:09:01.320  7002  7002 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:09:01.323  7002  7002 I AndroidRuntime: Using default boot image
+12-19 17:09:01.323  7002  7002 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:09:01.397  7002  7002 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:09:02.421  7002  7002 D AndroidRuntime: Shutting down VM
+12-19 17:09:03.342  7020  7020 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:09:03.346  7020  7020 I AndroidRuntime: Using default boot image
+12-19 17:09:03.346  7020  7020 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:09:03.428  7020  7020 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:09:04.453  7020  7020 D AndroidRuntime: Shutting down VM
+12-19 17:09:08.408  7049  7049 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:09:08.411  7049  7049 I AndroidRuntime: Using default boot image
+12-19 17:09:08.412  7049  7049 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:09:08.486  7049  7049 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:09:09.510  7049  7049 D AndroidRuntime: Shutting down VM
+12-19 17:09:10.422  7084  7084 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:09:10.426  7084  7084 I AndroidRuntime: Using default boot image
+12-19 17:09:10.426  7084  7084 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:09:10.506  7084  7084 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:09:11.526  7084  7084 D AndroidRuntime: Shutting down VM
+12-19 17:09:15.470  7101  7101 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:09:15.473  7101  7101 I AndroidRuntime: Using default boot image
+12-19 17:09:15.473  7101  7101 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:09:15.549  7101  7101 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:09:16.573  7101  7101 D AndroidRuntime: Shutting down VM
+12-19 17:09:17.776  7123  7123 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:09:17.780  7123  7123 I AndroidRuntime: Using default boot image
+12-19 17:09:17.780  7123  7123 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:09:17.873  7123  7123 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:09:18.921  7123  7123 D AndroidRuntime: Shutting down VM
+12-19 17:09:19.975   521  2108 D CoreBackPreview: Window{916aceb u0 uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity}: Setting back callback null
+12-19 17:09:20.003   521  2405 W InputManager-JNI: Input channel object '916aceb uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity (client)' was disposed without first being removed with the input manager!
+12-19 17:09:20.025  1546  1546 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=uz.javoxx.tozalagich fieldId=0 fieldName=null extras=null}, true)
+12-19 17:09:20.124   521  2024 D CoreBackPreview: Window{7fb32be u0 uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5b8db96, mPriority=0, mIsAnimationCallback=false}
+12-19 17:09:20.287   521  2024 I WindowManager: finishDrawing of relaunch: Window{7fb32be u0 uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity} 363ms
+12-19 17:09:20.293   521   540 V WindowManager:     info={id=12 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b8d37fc Task{21d25d2 #9 type=standard A=10192:uz.javoxx.tozalagich}}} m=CHANGE f=NONE p=WCT{RemoteToken{eba0c2b DefaultTaskDisplayArea@97467643}} leash=Surface(name=Task=9)/@0x6cbb9ce sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:0},{WCT{RemoteToken{eba0c2b DefaultTaskDisplayArea@97467643}} m=CHANGE f=NONE p=WCT{RemoteToken{8c68611 Display{#0 state=ON size=2400x1080 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x489f136 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{8c68611 Display{#0 state=ON size=2400x1080 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x291931e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:-1}]}
+12-19 17:09:20.326   521  2024 I ImeTracker: uz.javoxx.tozalagich:8bd14be6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-19 17:09:20.327   521  2024 I ImeTracker: uz.javoxx.tozalagich:8bd14be6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 17:09:20.356  1546  1546 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=uz.javoxx.tozalagich fieldId=0 fieldName=null extras=null}, false)
+12-19 17:09:22.902  7160  7160 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:09:22.906  7160  7160 I AndroidRuntime: Using default boot image
+12-19 17:09:22.906  7160  7160 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:09:22.985  7160  7160 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:09:24.033  7160  7160 D AndroidRuntime: Shutting down VM
+12-19 17:09:25.226  7181  7181 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 17:09:25.230  7181  7181 I AndroidRuntime: Using default boot image
+12-19 17:09:25.230  7181  7181 I AndroidRuntime: Leaving lock profiling enabled
+12-19 17:09:25.325  7181  7181 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 17:09:26.350  7181  7181 D AndroidRuntime: Shutting down VM
+12-19 17:09:27.372   521   535 D CoreBackPreview: Window{7fb32be u0 uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity}: Setting back callback null
+12-19 17:09:27.372  1546  1546 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=uz.javoxx.tozalagich fieldId=0 fieldName=null extras=null}, true)
+12-19 17:09:27.377   521   535 W InputManager-JNI: Input channel object '7fb32be uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity (client)' was disposed without first being removed with the input manager!
+12-19 17:09:27.449   521  2081 D CoreBackPreview: Window{76170f9 u0 uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1c252d8, mPriority=0, mIsAnimationCallback=false}
+12-19 17:09:27.600   521   535 I WindowManager: finishDrawing of relaunch: Window{76170f9 u0 uz.javoxx.tozalagich/uz.javoxx.tozalagich.MainActivity} 302ms
+12-19 17:09:27.605   521   540 V WindowManager:     info={id=13 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{b8d37fc Task{21d25d2 #9 type=standard A=10192:uz.javoxx.tozalagich}}} m=CHANGE f=NONE p=WCT{RemoteToken{eba0c2b DefaultTaskDisplayArea@97467643}} leash=Surface(name=Task=9)/@0x6cbb9ce sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 1080, 2400) d=0 r=1->0:0},{WCT{RemoteToken{eba0c2b DefaultTaskDisplayArea@97467643}} m=CHANGE f=NONE p=WCT{RemoteToken{8c68611 Display{#0 state=ON size=1080x2400 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x489f136 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 1080, 2400) d=0 r=1->0:-1},{WCT{RemoteToken{8c68611 Display{#0 state=ON size=1080x2400 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x291931e sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 1080, 2400) d=0 r=1->0:-1}]}
+12-19 17:09:27.624   521  2081 I ImeTracker: uz.javoxx.tozalagich:2ae04283: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-19 17:09:27.625   521  2081 I ImeTracker: uz.javoxx.tozalagich:2ae04283: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 17:09:27.631  1546  1546 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=uz.javoxx.tozalagich fieldId=0 fieldName=null extras=null}, false)

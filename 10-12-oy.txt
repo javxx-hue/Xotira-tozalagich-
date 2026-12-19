@@ -1,0 +1,30 @@
+Katta fayllar (100 MB dan katta)
+1 ta fayl
+150 MB
+Telegram va WhatsApp
+6001 ta fayl
+4.9 MB
+Yuklanmalar (Download)
+6002 ta fayl
+3.6 MB
+APK o'rnatish fayllari
+1 ta fayl
+2.9 MB
+Hujjatlar va arxivlar
+301 ta fayl
+701 KB
+Rasmlar
+6001 ta fayl
+328 KB
+Skrinshotlar
+1 ta fayl
+300 KB
+Boshqa fayllar
+7 ta fayl
+3.8 KB
+Eskiz va kesh papkalari
+6 ta fayl
+108 B
+Bo'sh papkalar
+10 ta papka
+Android boshqa ilovalarning shaxsiy papkalarini (Android/data, Android/obb) hech bir ilovaga ko'rsatmaydi. Telegram keshi kabi fayllar o'sha yerda bo'lishi mumkin. Ilovalar qancha joy olganini keyingi bosqichda qo'shamiz.

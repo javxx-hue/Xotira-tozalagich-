@@ -1,0 +1,30 @@
+17:06:17 Sinov fayllarini yaratish
+-rw-rw---- 1 u0_a186 media_rw 716800 2023-01-01 00:00 /sdcard/Download/eski_hujjat.pdf
+Performing Streamed Install
+Success
+17:07:28 1) Ruxsatsiz ochish
+17:07:38 ekran: 01-ruxsat-ekrani
+17:07:43 bosildi: Sozlamalarni ochish (540 1669)
+17:07:52 ekran: 02-tizim-sozlamasi
+17:07:53 2) Ruxsat berib qayta ochish
+17:08:03 ekran: 03-boshlash
+17:08:08 bosildi: Skanerlashni boshlash (540 1395)
+17:08:16 ekran: 04-skan-jarayoni
+17:08:20 chiqdi: Ichki xotira (1x3s)
+17:08:25 ekran: 05-natija
+17:08:30 ekran: 06-natija-pastki
+17:08:30 3) Bo'limlarni ochish
+17:08:34 TOPILMADI: Videolar
+17:08:38 TOPILMADI: 6 oydan eski
+17:08:43 TOPILMADI: 12 oy
+17:08:47 ekran: 10-12-oy
+17:08:53 bosildi: Telegram va WhatsApp (377 1498)
+17:08:59 ekran: 11-telegram
+17:09:01 4) To'xtatib ko'rsatish tugmasi
+17:09:05 bosildi: Qayta skanerlash (288 532)
+17:09:12 TOPILMADI: To'xtatib
+17:09:20 ekran: 12-toxtatilgan
+17:09:20 5) Ekranni burish (holat saqlanadimi)
+17:09:27 ekran: 13-yotiq
+17:09:29 Qulash yo'q
+17:09:29 Sinov tugadi

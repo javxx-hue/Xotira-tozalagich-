@@ -1,0 +1,5 @@
+Xotira Tozalagich
+0.2 (1-bosqich, skan tuzatildi)
+Allow access to manage all files
+Allow this app to read, modify and delete all files on this device or any connected storage volumes. If granted, app may access files without your explicit knowledge.
+All files access

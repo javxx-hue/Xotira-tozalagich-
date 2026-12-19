@@ -6,6 +6,12 @@ import android.os.StatFs
 import android.os.storage.StorageManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
+import java.nio.file.LinkOption
+import java.nio.file.attribute.BasicFileAttributes
+import java.util.concurrent.Callable
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.nio.file.Files
@@ -37,11 +43,13 @@ data class ScanResult(
     val files: List<FileEntry>,
     val emptyDirs: List<String>,
     val restrictedDirs: List<String>,
+    val skippedDirs: List<String>,
     val unreadableDirs: Int,
     val scannedBytes: Long,
     val totalSpace: Long,
     val freeSpace: Long,
     val durationMs: Long,
+    val partial: Boolean,
 )
 
 object Scanner {
@@ -64,77 +72,137 @@ object Scanner {
         return dirs.ifEmpty { listOf(Environment.getExternalStorageDirectory()) }
     }
 
+    /** Skan paytida ekranga chiqadigan holat. */
+    data class Progress(val files: Int, val dirs: Int, val bytes: Long, val currentDir: String)
+
+    private class Entry(val path: String, val name: String, val isDir: Boolean, val isLink: Boolean,
+                        val size: Long, val modified: Long)
+
+    private const val DIR_TIMEOUT_SEC = 10L
+    private const val MAX_DEPTH = 64
+
+    /**
+     * Butun xotirani aylanib chiqadi.
+     * - Har bir papka alohida ipda, 10 soniya chegarasi bilan o'qiladi: qotib qolgan papka tashlab o'tiladi.
+     * - Bir papkaga ikki marta kirilmaydi (aylana yo'llardan himoya), chuqurlik cheklangan.
+     * - stopRequested() true bo'lsa, shu paytgacha topilgani bilan to'xtaydi.
+     */
     suspend fun scan(
         context: Context,
-        onProgress: (filesFound: Int, currentDir: String) -> Unit,
+        stopRequested: () -> Boolean,
+        onProgress: (Progress) -> Unit,
     ): ScanResult = withContext(Dispatchers.IO) {
         val started = System.currentTimeMillis()
         val roots = storageRoots(context)
         val rootPaths = roots.map { it.absolutePath }.toSet()
 
-        val files = ArrayList<FileEntry>(20_000)
+        val files = ArrayList<FileEntry>(50_000)
         val emptyDirs = ArrayList<String>()
         val restricted = ArrayList<String>()
+        val skipped = ArrayList<String>()
         var unreadable = 0
         var scannedBytes = 0L
+        var dirCount = 0
+        var lastUi = 0L
+        val visited = HashSet<String>()
 
-        val stack = ArrayDeque<Pair<File, String>>() // (papka, ildiz yo'li)
-        roots.forEach { stack.addLast(it to it.absolutePath) }
+        var pool = Executors.newSingleThreadExecutor()
 
-        while (stack.isNotEmpty()) {
-            ensureActive()
-            val (dir, root) = stack.removeLast()
-            val rel = dir.absolutePath.removePrefix(root).trimStart('/').lowercase()
+        data class Item(val dir: File, val root: String, val depth: Int)
+        val stack = ArrayDeque<Item>()
+        roots.forEach { stack.addLast(Item(it, it.absolutePath, 0)) }
 
-            // Android 11+ boshqa ilovalarning shaxsiy papkalarini hech bir ilovaga ko'rsatmaydi.
-            if (rel == "android/data" || rel == "android/obb") {
-                restricted.add(dir.absolutePath)
-                continue
-            }
+        try {
+            while (stack.isNotEmpty() && !stopRequested()) {
+                ensureActive()
+                val (dir, root, depth) = stack.removeLast()
+                val abs = dir.absolutePath
+                val rel = abs.removePrefix(root).trimStart('/').lowercase()
 
-            val children = dir.listFiles()
-            if (children == null) {
-                unreadable++
-                continue
-            }
-            if (children.isEmpty()) {
-                if (dir.absolutePath !in rootPaths) emptyDirs.add(dir.absolutePath)
-                continue
-            }
+                // Android 11+ boshqa ilovalarning shaxsiy papkalarini hech bir ilovaga ko'rsatmaydi.
+                if (rel == "android/data" || rel == "android/obb") {
+                    restricted.add(abs)
+                    continue
+                }
+                if (depth > MAX_DEPTH) { skipped.add(abs); continue }
+                val key = try { dir.canonicalPath } catch (e: Exception) { abs }
+                if (!visited.add(key)) continue
 
-            for (child in children) {
-                if (child.isDirectory) {
-                    // Simvolik havolalar orqali cheksiz aylanishning oldini olamiz
-                    if (!Files.isSymbolicLink(child.toPath())) stack.addLast(child to root)
-                } else {
-                    val size = child.length()
-                    scannedBytes += size
-                    files.add(
-                        FileEntry(
-                            path = child.absolutePath,
-                            name = child.name,
-                            size = size,
-                            modified = child.lastModified(),
-                            kinds = classify(child.name, child.absolutePath.lowercase(), size),
-                        )
-                    )
-                    if (files.size % 250 == 0) onProgress(files.size, dir.absolutePath)
+                val now = System.currentTimeMillis()
+                if (now - lastUi > 200) {
+                    lastUi = now
+                    onProgress(Progress(files.size, dirCount, scannedBytes, abs))
+                }
+
+                // Papkani alohida ipda o'qiymiz, qotib qolsa 10 soniyadan keyin tashlab o'tamiz
+                val future = pool.submit(Callable { listDir(dir) })
+                val entries: List<Entry>? = try {
+                    future.get(DIR_TIMEOUT_SEC, TimeUnit.SECONDS)
+                } catch (e: TimeoutException) {
+                    future.cancel(true)
+                    pool.shutdownNow()
+                    pool = Executors.newSingleThreadExecutor()
+                    skipped.add(abs)
+                    continue
+                } catch (e: Exception) {
+                    null
+                }
+                dirCount++
+
+                if (entries == null) { unreadable++; continue }
+                if (entries.isEmpty()) {
+                    if (abs !in rootPaths) emptyDirs.add(abs)
+                    continue
+                }
+                for (e in entries) {
+                    if (e.isLink) continue
+                    if (e.isDir) {
+                        stack.addLast(Item(File(e.path), root, depth + 1))
+                    } else {
+                        scannedBytes += e.size
+                        files.add(FileEntry(e.path, e.name, e.size, e.modified, classify(e.name, e.path.lowercase(), e.size)))
+                    }
                 }
             }
+        } finally {
+            pool.shutdownNow()
         }
-        onProgress(files.size, "")
+        onProgress(Progress(files.size, dirCount, scannedBytes, ""))
 
         val stat = StatFs(roots.first().absolutePath)
         ScanResult(
             files = files,
             emptyDirs = emptyDirs,
             restrictedDirs = restricted,
+            skippedDirs = skipped,
             unreadableDirs = unreadable,
             scannedBytes = scannedBytes,
             totalSpace = stat.totalBytes,
             freeSpace = stat.availableBytes,
             durationMs = System.currentTimeMillis() - started,
+            partial = stack.isNotEmpty(),
         )
+    }
+
+    /** Bitta papkani o'qiydi: har bir element uchun bitta tizim so'rovi (tezroq). */
+    private fun listDir(dir: File): List<Entry>? {
+        val out = ArrayList<Entry>()
+        try {
+            Files.newDirectoryStream(dir.toPath()).use { ds ->
+                for (p in ds) {
+                    try {
+                        val a = Files.readAttributes(p, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
+                        out.add(Entry(p.toString(), p.fileName.toString(), a.isDirectory, a.isSymbolicLink,
+                            a.size(), a.lastModifiedTime().toMillis()))
+                    } catch (e: Exception) {
+                        // bitta faylni o'qib bo'lmasa, qolganlarini davom ettiramiz
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            return null
+        }
+        return out
     }
 
     fun classify(name: String, lowerPath: String, size: Long): Set<Kind> {

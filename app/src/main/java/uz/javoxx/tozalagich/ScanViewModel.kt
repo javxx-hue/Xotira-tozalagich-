@@ -10,7 +10,8 @@ import kotlinx.coroutines.launch
 
 sealed interface UiState {
     data object Idle : UiState
-    data class Scanning(val filesFound: Int, val currentDir: String) : UiState
+    data class Scanning(val p: Scanner.Progress, val startedAt: Long) : UiState
+    data class Failed(val message: String) : UiState
     data class Done(val result: ScanResult) : UiState
 }
 
@@ -38,14 +39,27 @@ class ScanViewModel(app: Application) : AndroidViewModel(app) {
     fun startScan() {
         job?.cancel()
         openCategory.value = null
-        _state.value = UiState.Scanning(0, "")
+        stop = false
+        val startedAt = System.currentTimeMillis()
+        _state.value = UiState.Scanning(Scanner.Progress(0, 0, 0, ""), startedAt)
         job = viewModelScope.launch {
-            val result = Scanner.scan(getApplication()) { n, dir ->
-                _state.value = UiState.Scanning(n, dir)
+            try {
+                val result = Scanner.scan(getApplication(), { stop }) { p ->
+                    _state.value = UiState.Scanning(p, startedAt)
+                }
+                _state.value = UiState.Done(result)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                _state.value = UiState.Failed(e.toString())
             }
-            _state.value = UiState.Done(result)
         }
     }
+
+    @Volatile private var stop = false
+
+    /** Skanni to'xtatib, shu paytgacha topilganini ko'rsatadi. */
+    fun stopAndShow() { stop = true }
 
     fun cancelScan() {
         job?.cancel()

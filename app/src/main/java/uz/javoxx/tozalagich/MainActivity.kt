@@ -63,7 +63,11 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -157,7 +161,8 @@ fun MainScreen(vm: ScanViewModel) {
 
     when (val s = state) {
         UiState.Idle -> StartScreen(onStart = vm::startScan)
-        is UiState.Scanning -> ScanningScreen(s, onCancel = vm::cancelScan)
+        is UiState.Scanning -> ScanningScreen(s, onStop = vm::stopAndShow, onCancel = vm::cancelScan)
+        is UiState.Failed -> FailedScreen(s.message, onRetry = vm::startScan)
         is UiState.Done -> {
             val cat = open
             if (cat == null) {
@@ -194,7 +199,11 @@ fun StartScreen(onStart: () -> Unit) {
 }
 
 @Composable
-fun ScanningScreen(s: UiState.Scanning, onCancel: () -> Unit) {
+fun ScanningScreen(s: UiState.Scanning, onStop: () -> Unit, onCancel: () -> Unit) {
+    // Har soniyada vaqtni yangilab turamiz, shunda ekran "qotgan"dek ko'rinmaydi
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) { while (true) { delay(1000); now = System.currentTimeMillis() } }
+    val sec = ((now - s.startedAt) / 1000).coerceAtLeast(0)
     Scaffold { pad ->
         Column(
             Modifier.fillMaxSize().padding(pad).padding(24.dp),
@@ -205,17 +214,36 @@ fun ScanningScreen(s: UiState.Scanning, onCancel: () -> Unit) {
             Spacer(Modifier.height(24.dp))
             Text("Skanerlanmoqda…", style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(8.dp))
-            Text("${s.filesFound} ta fayl topildi", style = MaterialTheme.typography.bodyLarge)
+            Text("${s.p.files} ta fayl, ${s.p.dirs} ta papka", style = MaterialTheme.typography.bodyLarge)
+            Text("${formatSize(s.p.bytes)} · ${sec / 60}:${"%02d".format(sec % 60)}", style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(4.dp))
             Text(
-                s.currentDir.substringAfter("/emulated/0"),
+                s.p.currentDir.substringAfter("/emulated/0"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(24.dp))
-            OutlinedButton(onClick = onCancel) { Text("To'xtatish") }
+            Button(onClick = onStop) { Text("To'xtatib, topilganini ko'rsatish") }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = onCancel) { Text("Bekor qilish") }
+        }
+    }
+}
+
+@Composable
+fun FailedScreen(message: String, onRetry: () -> Unit) {
+    Scaffold { pad ->
+        Column(
+            Modifier.fillMaxSize().padding(pad).padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Text("Skanda xato chiqdi", style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.height(8.dp))
+            Text(message, style = MaterialTheme.typography.bodySmall)
+            Spacer(Modifier.height(16.dp))
+            Button(onClick = onRetry) { Text("Qayta urinish") }
         }
     }
 }
@@ -311,6 +339,10 @@ fun SummaryCard(r: ScanResult, onRescan: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (r.partial) Text("Skan oxirigacha yetmasdan to'xtatildi, natija to'liq emas.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            if (r.skippedDirs.isNotEmpty()) Text("Javob bermagan ${r.skippedDirs.size} ta papka tashlab o'tildi.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             OutlinedButton(onClick = onRescan) { Text("Qayta skanerlash") }
         }
